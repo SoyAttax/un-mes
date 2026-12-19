@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro primer mes ❤️</title>
+<style>
+:root{--rose:#b76e79;--deep:#7c3f50;--paper:#fffaf2;--ink:#5b4144}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#f9e6e8,#ead5d0 65%,#dfc4bd);font-family:Georgia,serif;color:var(--ink)}
+main{width:min(100%,520px);text-align:center}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--deep);margin-bottom:12px}
+h1{font-weight:normal;font-size:clamp(28px,7vw,42px);margin:0 0 8px}
+.sub{font:14px Arial,sans-serif;color:#86656a;margin:0 0 28px}
+.envelope-wrap{perspective:1000px;margin:0 auto 20px;width:min(100%,350px)}
+.envelope{position:relative;width:100%;height:220px;background:#d99aa4;border-radius:8px;box-shadow:0 18px 35px #85545a35;cursor:pointer;transition:transform .25s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49.5%,#c9828e 50%) left/50% 100% no-repeat,linear-gradient(220deg,transparent 49.5%,#c9828e 50%) right/50% 100% no-repeat;z-index:3;border-radius:8px}
+.flap{position:absolute;z-index:4;top:0;left:0;width:100%;height:60%;background:#e8b4ba;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease}
+.seal{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#a84e63;color:white;font-size:22px;box-shadow:0 3px 9px #6b334455;transition:opacity .3s}
+.letter{position:absolute;z-index:2;left:7%;width:86%;bottom:12px;height:180px;background:var(--paper);border-radius:4px;padding:18px 12px;color:var(--deep);font-size:17px;transition:transform .8s ease;box-shadow:0 3px 10px #754b4b22}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{transform:translateY(-125px)}
+.envelope.open .seal{opacity:0}
+.hint{font:13px Arial,sans-serif;color:#805c62;margin:0 0 18px}
+.letter-full{display:none;text-align:left;background:var(--paper);padding:28px 25px;border:1px solid #ead9d1;border-radius:8px;box-shadow:0 12px 32px #85545a22;line-height:1.75;font-size:16px;animation:fade .7s ease}
+.letter-full.show{display:block}
+.letter-full h2{text-align:center;font-weight:normal;color:var(--deep);margin:0 0 20px;font-size:25px}
+.letter-full p{margin:0 0 14px}
+.sign{text-align:right;color:var(--deep);font-style:italic;margin-top:22px!important}
+.heart{text-align:center;color:#b76e79;font-size:20px;margin-top:18px}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+button{border:0;border-radius:24px;background:var(--deep);color:white;padding:12px 20px;font:14px Arial,sans-serif;margin-top:18px;cursor:pointer}
+button:hover{background:#633344}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Para alguien muy especial</div>
+  <h1>Un pequeño detalle para ti ❤️</h1>
+  <p class="sub">Hay algo que quiero decirte en nuestro primer mes...</p>
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir la carta">
+      <div class="letter">Con mucho cariño,<br>para ti ❤️</div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </div>
+  </div>
+  <p class="hint" id="hint">Toca el sobre para abrir tu carta</p>
+  <section class="letter-full" id="letter">
+    <h2>Nuestro primer mes ❤️</h2>
+    <p>Hoy cumplimos nuestro primer mes juntos y, aunque quizás para algunos sea poco tiempo, para mí ha sido un mes lleno de momentos bonitos, sonrisas y nuevas emociones.</p>
+    <p>Quiero que sepas que me alegra muchísimo haberte conocido y que formes parte de mi vida. Me encanta tu forma de ser, tus ocurrencias, tus detalles y hasta esas pequeñas cosas tuyas que quizás ni tú notas, pero que a mí me encantan.</p>
+    <p>Sé que hoy no voy a poder estar contigo para darte un abrazo, mirarte a los ojos y decirte todo esto personalmente, pero no quería dejar pasar este día como si fuera uno más.</p>
+    <p>Quiero que este sea solamente el primero de muchísimos meses juntos, que sigamos conociéndonos, riéndonos por cualquier tontería, apoyándonos y creando recuerdos que algún día podamos recordar con una sonrisa.</p>
+    <p>No prometo ser perfecto, pero sí quiero seguir esforzándome por hacerte feliz, cuidarte y demostrarte lo importante que eres para mí.</p>
+    <p>Y aunque a veces puedas ser un poquito insoportable (sí, tú sabes que sí 😂), no cambiaría por nada todas esas pequeñas cosas que te hacen ser tú.</p>
+    <p><strong>Feliz primer mes, mi niña.</strong> ❤️</p>
+    <p>Gracias por este primer capítulo de nuestra historia. Espero que sea una historia muy larga y bonita.</p>
+    <p class="sign">Te quiero muchísimo.<br>— Anthony ❤️</p>
+    <div class="heart">♡</div>
+  </section>
+  <button id="again" type="button" hidden>Volver a leer</button>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const letter=document.getElementById('letter');
+const hint=document.getElementById('hint');
+const again=document.getElementById('again');
+function openLetter(){
+  envelope.classList.add('open');
+  hint.textContent='Tu carta está lista ❤️';
+  setTimeout(()=>{letter.classList.add('show');again.hidden=false;},650);
+}
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+again.addEventListener('click',()=>{letter.classList.remove('show');envelope.classList.remove('open');again.hidden=true;hint.textContent='Toca el sobre para abrir tu carta';});
+</script>
+</body>
+</html>
